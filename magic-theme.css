@@ -1,0 +1,33 @@
+:root{--void:#050814;--panel:rgba(13,19,36,.84);--panel2:rgba(20,30,56,.88);--tardis:#1d4ed8;--cyan:#38bdf8;--gold:#fbbf24;--rose:#f43f5e;--em:#10b981;--bd:rgba(148,163,184,.16)}
+body{background:radial-gradient(ellipse at 20% 0%,rgba(29,78,216,.24) 0%,transparent 52%),radial-gradient(ellipse at 85% 15%,rgba(124,58,237,.16) 0%,transparent 48%),radial-gradient(ellipse at 50% 100%,rgba(245,158,11,.10) 0%,transparent 55%),#050814!important;color:#f8fafc}
+.star-backdrop{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 14% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 14%,#7dd3fc,transparent),radial-gradient(1px 1px at 42% 68%,#fde68a,transparent),radial-gradient(1.2px 1.2px at 88% 58%,#fff,transparent),radial-gradient(1.4px 1.4px at 26% 84%,#c4b5fd,transparent),radial-gradient(1px 1px at 62% 36%,#fff,transparent);background-size:260px 260px;animation:starDrift 55s linear infinite}
+@keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-260px)}}
+header,#hbPrimaryNav,#hbLegacyBar,main{position:relative;z-index:10}
+.magic-card{background:linear-gradient(160deg,rgba(17,24,47,.92),rgba(9,13,26,.94));border:1px solid rgba(125,211,252,.18);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(12px)}
+.magic-hero{background:linear-gradient(135deg,rgba(23,37,84,.92) 0%,rgba(15,23,42,.95) 55%,rgba(69,26,3,.72) 100%);border:1px solid rgba(251,191,36,.38);box-shadow:0 0 36px rgba(56,189,248,.14),inset 0 1px 0 rgba(255,255,255,.1)}
+.glow-gold{box-shadow:0 0 22px rgba(251,191,36,.28)}
+.glow-cyan{box-shadow:0 0 22px rgba(56,189,248,.28)}
+.realm-work{border-color:rgba(251,191,36,.42)!important}
+.realm-asylum{border-color:rgba(244,63,94,.45)!important}
+.realm-personal{border-color:rgba(56,189,248,.42)!important}
+.realm-idea{border-color:rgba(168,85,247,.5)!important}
+.task-row{transition:transform .14s ease,border-color .18s ease,background .18s ease}
+.task-row:active{transform:scale(.99)}
+.chk-orb{width:22px;height:22px;border-radius:9999px;border:2px solid rgba(148,163,184,.55);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s ease;cursor:pointer}
+.chk-orb.done{background:linear-gradient(135deg,#10b981,#34d399);border-color:#6ee7b7;box-shadow:0 0 14px rgba(16,185,129,.65);color:#022c22;font-weight:900}
+.day-pill{transition:all .15s ease}
+.day-pill.active{background:linear-gradient(135deg,#1d4ed8,#0284c7);border-color:#7dd3fc;color:#fff;box-shadow:0 0 18px rgba(56,189,248,.4)}
+.cal-cell{min-height:54px;transition:all .14s ease}
+.cal-cell.active{border-color:#fbbf24!important;background:rgba(251,191,36,.15)!important;box-shadow:0 0 14px rgba(251,191,36,.25)}
+.cal-cell.today{border-color:#38bdf8!important}
+/* TARDIS INFINITE WHITEBOARD */
+.tardis-vortex{background:radial-gradient(circle at 50% 45%,#0b1d4a 0%,#050b1f 58%,#02040c 100%)}
+.tardis-chalk{background:radial-gradient(circle at 50% 40%,#1d2723 0%,#101715 70%,#090d0c 100%)}
+.tardis-blue{background:radial-gradient(circle at 50% 40%,#0b294d 0%,#061830 75%,#030d1c 100%)}
+.tardis-node{position:absolute;width:196px;border-radius:16px;padding:10px 11px;backdrop-filter:blur(10px);box-shadow:0 14px 32px rgba(0,0,0,.55);touch-action:none;user-select:none;cursor:grab}
+.tardis-node:active{cursor:grabbing}
+.tardis-node.selected{outline:2px solid #fbbf24;box-shadow:0 0 26px rgba(251,191,36,.45)}
+.tardis-ring{animation:spinSlow 90s linear infinite;transform-origin:center}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#magicFxCanvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+.no-sb::-webkit-scrollbar{display:none}.no-sb{scrollbar-width:none}
