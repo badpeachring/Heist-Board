@@ -461,7 +461,7 @@
       user = u; isBoss = !!(u?.email && u.email.toLowerCase() === BOSS);
       updateChrome();
       if (isBoss) {
-        previewCrewId = ''; startBossStreams(); setPrimaryTab('goals');
+        previewCrewId = ''; startBossStreams(); setPrimaryTab((urlCrew || urlGoal) ? 'goals' : 'planner');
       } else {
         bossUnsubs.forEach(fn => { try { fn(); } catch {} }); bossUnsubs = [];
         if (urlCrew) connectCrewVault(urlCrew, false);
@@ -471,7 +471,7 @@
           if (!guestCodes.includes(g)) { guestCodes.unshift(g); localStorage.setItem(GUEST_GOALS_KEY, JSON.stringify(guestCodes)); }
           selectGoal(g);
         }
-        setPrimaryTab('goals');
+        setPrimaryTab((urlCrew || urlGoal) ? 'goals' : 'planner');
       }
     });
   } catch (e) {
