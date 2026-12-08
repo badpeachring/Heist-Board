@@ -97,6 +97,8 @@
       b.className = on ? 'ptab-btn px-3 py-1.5 rounded-xl bg-rose-600/25 border border-rose-400 text-white text-xs font-black shrink-0' : 'ptab-btn px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold shrink-0';
     });
     document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + tab));
+    if (tab === 'planner') window.HeistPlanner?.render?.();
+    if (tab === 'tardis') window.HeistTardis?.mount?.();
     if (tab === 'goals') renderGoals();
     if (tab === 'holo') window.HeistHolo?.mount($('view-holo'), activeGoal, { isBoss: inBossUi(), actorName: actorName(), onSaveHolos: saveActiveHolos });
     if (tab === 'cuts') renderBossCuts();
