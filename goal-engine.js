@@ -106,16 +106,17 @@
 
   function updateChrome() {
     const bossUi = inBossUi();
-    $('hbRoleBadge').textContent = bossUi ? 'BOSS' : previewCrewId ? `PREVIEW: ${myVault?.name || previewCrewId}` : (myVault?.name ? `CREW • ${myVault.name}` : 'CREW');
-    $('hbRoleBadge').className = bossUi ? 'px-2 py-0.5 rounded bg-rose-600/25 border border-rose-400/60 text-[10px] font-mono font-black text-rose-300' : 'px-2 py-0.5 rounded bg-sky-600/20 border border-sky-400/50 text-[10px] font-mono font-bold text-sky-300 truncate';
+    const userLbl = user ? (user.displayName || user.email?.split('@')[0] || 'ACCOUNT') : '';
+    $('hbRoleBadge').textContent = bossUi ? 'BOSS' : previewCrewId ? `PREVIEW: ${myVault?.name || previewCrewId}` : (userLbl ? userLbl.toUpperCase() : (myVault?.name ? `CREW • ${myVault.name}` : 'GUEST'));
+    $('hbRoleBadge').className = bossUi ? 'px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-[10px] font-mono font-black text-amber-200' : 'px-2 py-0.5 rounded bg-sky-600/20 border border-sky-400/50 text-[10px] font-mono font-bold text-sky-300 truncate';
     $('hbToolsToggle').classList.toggle('hidden', !bossUi);
     if (!bossUi) $('hbLegacyBar').classList.add('hidden');
     const cutsBtn = document.querySelector('#hbPrimaryNav [data-ptab="cuts"]');
     if (cutsBtn) cutsBtn.classList.toggle('hidden', !bossUi);
     const ab = $('hbAuthBtn');
     if (isBoss && previewCrewId) { ab.textContent = 'Exit Preview'; ab.onclick = () => { previewCrewId = ''; myVault = null; vaultUnsub?.(); vaultUnsub = null; updateChrome(); selectGoal(bossGoals[0]?.id || ''); setPrimaryTab('cuts'); }; }
-    else if (isBoss) { ab.textContent = 'Sign Out'; ab.onclick = () => fb.signOut(auth); }
-    else { ab.textContent = 'Boss Login'; ab.onclick = openBossLogin; }
+    else if (user) { ab.textContent = 'Sign Out'; ab.onclick = () => fb.signOut(auth); }
+    else { ab.textContent = 'Sign In'; ab.onclick = openBossLogin; }
   }
 
   function openBossLogin() {
