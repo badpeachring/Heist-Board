@@ -174,7 +174,7 @@
       if (activeTab === 'cuts') renderBossCuts();
     }));
     bossUnsubs.push(fb.onSnapshot(fb.collection(db, 'hb_crew_vault'), s => {
-      crewRoster = s.docs.map(d => ({ crewId: d.id, ...d.data() })).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      crewRoster = s.docs.filter(d => !d.id.startsWith('ACCT_')).map(d => ({ crewId: d.id, ...d.data() })).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       if (activeTab === 'cuts') renderBossCuts();
     }));
   }
