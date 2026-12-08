@@ -165,7 +165,7 @@
     bossUnsubs.forEach(u => { try { u(); } catch {} }); bossUnsubs = [];
     if (!db) return;
     bossUnsubs.push(fb.onSnapshot(fb.collection(db, 'hb_goals'), s => {
-      bossGoals = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      bossGoals = s.docs.filter(d => !d.id.startsWith('__')).map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       if (inBossUi() && (!activeGoalId || !bossGoals.some(g => g.id === activeGoalId))) selectGoal(bossGoals[0]?.id || '');
       renderGoals(); if (activeTab === 'cuts') renderBossCuts();
     }, e => renderGoals('Goals stream error: ' + e.message)));
